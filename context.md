@@ -40,11 +40,13 @@
 - **Unit 5:** Dijkstra's Shortest Path, Prim's MST, Kruskal's MST
 - **Unit 4:** Binary Tree Traversals & Properties, AVL Tree & Rotations
 
-### Remaining Focus Queue (Priority Order)
-1. **Unit 3 — Infix to Postfix & Postfix Evaluation** (highest ROI: 10/11 papers, purely mechanical trace table; plus Circular Queue `(rear+1)%size == front` quick check)
-2. **Unit 2 — Linked Lists (SLL/DLL/CLL) & Polynomial Addition** (11/11 papers for LL, 7/11 for Polynomial; memorize 4-pointer DLL update + 3-branch `add_polynomials`)
-3. **Unit 1 — Theory & Boilerplate** (11/11 papers; `malloc`/`calloc`/`realloc`/`free`, 2D matrix DMA, `ptr->member`, self-referential `struct`, Big-O/Omega/Theta definitions & loop counts)
-4. **Quick Bonus (if 15 mins left):** Unit 4 Hashing (`k mod m`, Linear/Quadratic/Double) — 11/11 papers, very fast to check!
+### Morning Plan (03:20 – 08:15 IST)
+1. **03:20 – 04:05 (45m):** Unit 2 — SLL, DLL (4-pointer update), CLL (`tail->next == head`), `add_polynomials`
+2. **04:05 – 04:50 (45m):** Unit 3 — Linked Stack & Queue (from SLL) + Infix→Postfix/Eval + Circular Queue
+3. **04:50 – 05:30 (40m):** Unit 1 — `malloc`/`calloc`/`realloc`/`free`, 2D matrix DMA, `ptr->member`, self-referential `struct`, Big-O/Omega/Theta
+4. **05:30 – 05:50 (20m):** Bonus — Unit 4 Hashing (`k mod m`) + Unit 5 BFS/DFS & Topo Sort
+5. **05:50 – 07:30 (1h 40m):** Power rest & get ready
+6. **07:30 – 08:15 (45m):** Final recall — Formula Sheet blur test, Top 16 Traps, 20-MCQ speed drill
 
 ---
 

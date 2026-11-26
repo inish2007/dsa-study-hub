@@ -16,27 +16,35 @@ window.DSA_STUDY_DATA = {
   },
 
   liveSprint: {
-    updatedAt: "2026-11-27 03:11 IST",
+    updatedAt: "2026-11-27 03:16 IST (Morning Plan)",
     completedTopics: [
       "Unit 5: Dijkstra's Shortest Path, Prim's MST, Kruskal's MST",
       "Unit 4: Binary Tree Traversals & Properties, AVL Tree & Rotations"
     ],
     remainingOrder: [
       {
-        step: "1. Unit 3: Infix -> Postfix & Postfix Eval (40 min)",
-        focus: "Trace 2 Infix->Postfix tables + 1 Postfix Eval in Visual Lab; check Circular Queue `(rear+1)%size == front` & `^` right-associativity."
+        step: "03:20 - 04:05 (45m) | Unit 2: Linked Lists & Polynomial LL",
+        focus: "SLL insert/delete, DLL 4-pointer update, CLL `tail->next == head`, and `add_polynomials` 3-case merge + tail copy."
       },
       {
-        step: "2. Unit 2: Linked Lists & Polynomial LL (50 min)",
-        focus: "SLL insert/delete, DLL 4-pointer update (`new->prev`, `new->next`, `temp->next->prev`, `temp->next`), CLL `tail->next == head`, and `add_polynomials` 3-case loop."
+        step: "04:05 - 04:50 (45m) | Unit 3: Linked Stack/Queue + Infix->Postfix",
+        focus: "Reuse SLL for Linked Stack (`top`) & Linked Queue (`front`/`rear`), trace 2 Infix->Postfix + 1 Eval in Visual Lab, check Circular Queue `(rear+1)%size == front`."
       },
       {
-        step: "3. Unit 1: Theory & C Boilerplate (45 min)",
-        focus: "`malloc`/`calloc`/`realloc`/`free` + 2D matrix DMA, `ptr->member`, self-referential `struct`, Big-O/Omega/Theta definitions + nested loop counts."
+        step: "04:50 - 05:30 (40m) | Unit 1: Theory & C Boilerplate",
+        focus: "`malloc`/`calloc`/`realloc`/`free` + 2D matrix DMA, `ptr->member`, self-referential `struct`, Big-O/Omega/Theta definitions + loop counts."
       },
       {
-        step: "4. Quick Bonus if time left (15 min)",
-        focus: "Unit 4 Hashing (`k mod m`, Linear/Quadratic/Double) + Unit 5 BFS/DFS & Kahn's Topological Sort + 20-MCQ speed check."
+        step: "05:30 - 05:50 (20m) | Quick Bonus: Hashing & BFS/DFS/Topo",
+        focus: "`k mod m` (Linear/Quadratic/Double probing) + BFS Queue, DFS Stack, Kahn's 0-indegree Topological Sort."
+      },
+      {
+        step: "05:50 - 07:30 (1h 40m) | Power Rest & Get Ready",
+        focus: "Short sleep/rest + breakfast so your trace accuracy stays sharp for the 40-min Part A OMR."
+      },
+      {
+        step: "07:30 - 08:15 (45m) | Final Morning Recall",
+        focus: "Formula Sheet blur self-test + Top 16 Exam Traps + 20-MCQ speed drill (no new topics)."
       }
     ]
   },
