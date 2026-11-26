@@ -40,13 +40,13 @@
 - **Unit 5:** Dijkstra's Shortest Path, Prim's MST, Kruskal's MST
 - **Unit 4:** Binary Tree Traversals & Properties, AVL Tree & Rotations
 
-### Morning Plan (03:20 – 08:15 IST)
-1. **03:20 – 04:05 (45m):** Unit 2 — SLL, DLL (4-pointer update), CLL (`tail->next == head`), `add_polynomials`
-2. **04:05 – 04:50 (45m):** Unit 3 — Linked Stack & Queue (from SLL) + Infix→Postfix/Eval + Circular Queue
-3. **04:50 – 05:30 (40m):** Unit 1 — `malloc`/`calloc`/`realloc`/`free`, 2D matrix DMA, `ptr->member`, self-referential `struct`, Big-O/Omega/Theta
-4. **05:30 – 05:50 (20m):** Bonus — Unit 4 Hashing (`k mod m`) + Unit 5 BFS/DFS & Topo Sort
-5. **05:50 – 07:30 (1h 40m):** Power rest & get ready
-6. **07:30 – 08:15 (45m):** Final recall — Formula Sheet blur test, Top 16 Traps, 20-MCQ speed drill
+### Morning Plan (08:00 – 12:00 IST)
+1. **08:00 – 08:50 (50m):** Unit 2 — SLL, DLL (4-pointer update), CLL (`tail->next == head`), `add_polynomials`
+2. **08:50 – 09:40 (50m):** Unit 3 — Linked Stack & Queue (from SLL) + Infix→Postfix/Eval + Circular Queue
+3. **09:40 – 10:25 (45m):** Unit 1 — `malloc`/`calloc`/`realloc`/`free`, 2D matrix DMA, `ptr->member`, self-referential `struct`, Big-O/Omega/Theta
+4. **10:25 – 10:35 (10m):** Short break
+5. **10:35 – 11:10 (35m):** Bonus — Unit 4 Hashing (`k mod m`) + Unit 5 BFS/DFS & Topo Sort
+6. **11:10 – 12:00 (50m):** Final recall — Formula Sheet blur test, Top 16 Traps, 25–30 Unit 1–3 MCQs
 
 ---
 
