@@ -1,0 +1,4 @@
+PYQ *.pdf
+Important Topics.pdf
+__pycache__/
+*.pyc

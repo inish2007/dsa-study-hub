@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>21CSC201J DSA Interactive Visual Lab | 6 Simulators &amp; Revision Sheets</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('dsa-theme');
+        var theme = saved === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="lab.css" />
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="5" r="3" stroke="#38bdf8" stroke-width="2" />
+            <circle cx="6" cy="21" r="3" stroke="#34d399" stroke-width="2" />
+            <circle cx="22" cy="21" r="3" stroke="#fbbf24" stroke-width="2" />
+            <line x1="12.4" y1="7.5" x2="7.6" y2="18.5" stroke="#94a3b8" stroke-width="1.8" />
+            <line x1="15.6" y1="7.5" x2="20.4" y2="18.5" stroke="#94a3b8" stroke-width="1.8" />
+            <line x1="9" y1="21" x2="19" y2="21" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="2 2" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-meta">
+            <span class="pill pill-code">21CSC201J</span>
+            <span class="pill pill-lab">6 Interactive Simulators + 5 Unit Sheets</span>
+          </div>
+          <h1>DSA Interactive Visual Lab</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a class="btn btn-primary" href="index.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Main Study Hub</span>
+        </a>
+        <button id="theme-toggle" class="btn btn-ghost" type="button" aria-label="Toggle theme">
+          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-label">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="pomodoro-bar" aria-label="Pomodoro Timer and Lab Progress">
+    <div class="pomo-inner">
+      <div class="pomo-phases" role="group" aria-label="Pomodoro phase selector">
+        <button type="button" class="pomo-phase-btn is-active" data-pomo-mode="focus">Focus 25m</button>
+        <button type="button" class="pomo-phase-btn" data-pomo-mode="short">Short 5m</button>
+        <button type="button" class="pomo-phase-btn" data-pomo-mode="long">Long 15m</button>
+      </div>
+
+      <div class="pomo-clock-group">
+        <span id="pomo-display" class="pomo-clock">25:00</span>
+        <span id="pomo-cycle" class="pomo-cycle">Cycle 1/4 | 0 done</span>
+      </div>
+
+      <div class="pomo-controls">
+        <button type="button" id="pomo-start" class="btn btn-sm btn-accent">Start</button>
+        <button type="button" id="pomo-reset" class="btn btn-sm btn-ghost">Reset</button>
+        <button type="button" id="pomo-next" class="btn btn-sm btn-ghost" title="Advance to next phase">Skip</button>
+        <button type="button" id="pomo-sound" class="btn btn-sm btn-ghost" title="Toggle completion chime">Chime: On</button>
+      </div>
+
+      <div class="pomo-progress-pill" title="Simulators explored">
+        <span id="lab-progress-label">Labs 1/6</span>
+        <div class="mini-bar"><div id="lab-progress-fill" class="mini-bar-fill"></div></div>
+      </div>
+    </div>
+    <div id="pomo-alert" class="pomo-alert hidden" role="status"></div>
+  </section>
+
+  <nav class="tab-nav-wrap" aria-label="Interactive Simulator Selector">
+    <div class="tab-nav" role="tablist">
+      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-sim="infix">1. Infix / Postfix (U3)</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-sim="cqueue">2. Circular Queue (U3)</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-sim="tree">3. BST &amp; AVL Rotations (U4)</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-sim="hash">4. Hashing &amp; Probing (U4)</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-sim="graph">5. BFS / DFS / Topo (U5)</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-sim="mst">6. Dijkstra / Kruskal / Prim (U5)</button>
+      <a class="tab-btn tab-btn-sheets" href="#visual-sheets">Visual Revision Sheets (U1-U5)</a>
+    </div>
+  </nav>
+
+  <main class="main-shell">
+    <section id="simulator-workbench" aria-label="Interactive Simulators">
+      <div id="sim-infix" class="sim-panel is-active"></div>
+      <div id="sim-cqueue" class="sim-panel" hidden></div>
+      <div id="sim-tree" class="sim-panel" hidden></div>
+      <div id="sim-hash" class="sim-panel" hidden></div>
+      <div id="sim-graph" class="sim-panel" hidden></div>
+      <div id="sim-mst" class="sim-panel" hidden></div>
+    </section>
+
+    <section id="visual-sheets" class="sheets-section" aria-label="Visual Revision Sheets">
+      <div class="section-header">
+        <div>
+          <h2>Visual Revision Sheets (Units 1 to 5)</h2>
+          <p class="section-sub">Architecture &amp; memory diagrams, exact exam formulas, and high-yield PYQ tips for rapid pre-exam review.</p>
+        </div>
+        <div class="preset-row" id="sheet-filter-row" role="group" aria-label="Filter Visual Sheets by Unit">
+          <button type="button" class="preset-btn is-active" data-unit-filter="all">All Units</button>
+          <button type="button" class="preset-btn" data-unit-filter="1">Unit 1</button>
+          <button type="button" class="preset-btn" data-unit-filter="2">Unit 2</button>
+          <button type="button" class="preset-btn" data-unit-filter="3">Unit 3</button>
+          <button type="button" class="preset-btn" data-unit-filter="4">Unit 4</button>
+          <button type="button" class="preset-btn" data-unit-filter="5">Unit 5</button>
+        </div>
+      </div>
+
+      <div id="sheets-container" class="grid-2"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>21CSC201J Data Structures &amp; Algorithms • Interactive Visual Lab</span>
+      <div class="footer-links">
+        <a href="index.html">Main Study Hub</a>
+        <a href="#simulator-workbench">Back to Simulators</a>
+        <a href="#visual-sheets">Visual Sheets</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="lab.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>21CSC201J DSA Exam Hub | 6-Hour Prep &amp; 11-Paper PYQ Workbench</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('dsa-theme');
+        var theme = saved === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      startup: {
+        ready: function () {
+          MathJax.startup.defaultReady();
+          if (typeof window.__dsaTypesetActive === 'function') {
+            window.__dsaTypesetActive();
+          }
+        }
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="5" r="3" stroke="#38bdf8" stroke-width="2" />
+            <circle cx="6" cy="21" r="3" stroke="#34d399" stroke-width="2" />
+            <circle cx="22" cy="21" r="3" stroke="#fbbf24" stroke-width="2" />
+            <line x1="12.4" y1="7.5" x2="7.6" y2="18.5" stroke="#94a3b8" stroke-width="1.8" />
+            <line x1="15.6" y1="7.5" x2="20.4" y2="18.5" stroke="#94a3b8" stroke-width="1.8" />
+            <line x1="9" y1="21" x2="19" y2="21" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="2 2" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-meta">
+            <span class="pill pill-code">21CSC201J</span>
+            <span class="pill pill-exam">Target: 61+ / 75 (O Grade)</span>
+          </div>
+          <h1>DSA Exam Study Hub</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a class="btn btn-primary" href="revision.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span>Interactive Visual Lab</span>
+        </a>
+        <button id="theme-toggle" class="btn btn-ghost" type="button" aria-label="Toggle theme">
+          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-label">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="pomodoro-bar" aria-label="Pomodoro Timer and Progress">
+    <div class="pomo-inner">
+      <div class="pomo-phases" role="group" aria-label="Pomodoro phase selector">
+        <button type="button" class="pomo-phase-btn is-active" data-pomo-mode="focus">Focus 25m</button>
+        <button type="button" class="pomo-phase-btn" data-pomo-mode="short">Short 5m</button>
+        <button type="button" class="pomo-phase-btn" data-pomo-mode="long">Long 15m</button>
+      </div>
+
+      <div class="pomo-clock-group">
+        <span id="pomo-display" class="pomo-clock">25:00</span>
+        <span id="pomo-cycle" class="pomo-cycle">Cycle 1/4 | 0 done</span>
+      </div>
+
+      <div class="pomo-controls">
+        <button type="button" id="pomo-start" class="btn btn-sm btn-accent">Start</button>
+        <button type="button" id="pomo-reset" class="btn btn-sm btn-ghost">Reset</button>
+        <button type="button" id="pomo-next" class="btn btn-sm btn-ghost" title="Advance to next phase">Skip</button>
+        <button type="button" id="pomo-sound" class="btn btn-sm btn-ghost" title="Toggle completion chime">Chime: On</button>
+      </div>
+
+      <div class="pomo-progress-pill" title="Overall 6-hour plan completion">
+        <span id="global-plan-pct">Plan 0%</span>
+        <div class="mini-bar"><div id="global-plan-fill" class="mini-bar-fill"></div></div>
+      </div>
+    </div>
+    <div id="pomo-alert" class="pomo-alert hidden" role="status"></div>
+  </section>
+
+  <nav class="tab-nav-wrap" aria-label="Study Hub Navigation">
+    <div class="tab-nav" role="tablist">
+      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="plan">My Plan</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mcqs">All MCQs (220)</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="steps">Step &amp; Calc Guide</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="formulas">Formula Sheet</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="flashcards">Flashcards</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="pyqs">PYQ Bank</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="videos">Videos</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="crash">Learn Fast</button>
+    </div>
+  </nav>
+
+  <main class="main-shell">
+    <section id="tab-plan" class="tab-panel is-active" role="tabpanel"></section>
+    <section id="tab-mcqs" class="tab-panel" role="tabpanel" hidden></section>
+    <section id="tab-steps" class="tab-panel" role="tabpanel" hidden></section>
+    <section id="tab-formulas" class="tab-panel" role="tabpanel" hidden></section>
+    <section id="tab-flashcards" class="tab-panel" role="tabpanel" hidden></section>
+    <section id="tab-pyqs" class="tab-panel" role="tabpanel" hidden></section>
+    <section id="tab-videos" class="tab-panel" role="tabpanel" hidden></section>
+    <section id="tab-crash" class="tab-panel" role="tabpanel" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>21CSC201J Data Structures &amp; Algorithms • 11 Past Papers (220 MCQs + Part B/C)</span>
+      <div class="footer-links">
+        <a href="revision.html">Interactive Visual Lab</a>
+        <a href="dsa_youtube_watch_plan.pdf" target="_blank" rel="noopener noreferrer">YouTube Watch Plan PDF</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/papers_2023_2024.js"></script>
+  <script src="data/papers_2025_2026.js"></script>
+  <script src="data/analysis_data.js"></script>
+  <script src="data/videos_data.js"></script>
+  <script src="data/study_guide_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
