@@ -628,6 +628,18 @@
     html += '<div class="stat-tile"><div class="stat-label">Projected Grade</div><div id="calc-grade" class="stat-val">' + escapeHtml(g.grade) + "</div></div>";
     html += "</div></div></div>";
 
+    // Live Sprint Checkpoint (updated from user progress)
+    if (guide.liveSprint) {
+      var ls = guide.liveSprint;
+      html += '<div class="card unit-card-3">';
+      html += '<div class="card-meta-row"><div class="meta-badges"><span class="badge badge-success">Updated ' + escapeHtml(ls.updatedAt) + '</span><span class="badge">Remaining Exam-Day Sprint</span></div></div>';
+      html += '<h3>Current Progress &amp; Remaining Priority Order</h3>';
+      html += '<div class="grid-2">';
+      html += '<div><h4>Completed</h4><ul>' + (ls.completedTopics || []).map(function (t) { return "<li>" + formatText(t) + "</li>"; }).join("") + "</ul></div>";
+      html += '<div><h4>Do Next (In Order)</h4><ul>' + (ls.remainingOrder || []).map(function (r) { return "<li><strong>" + escapeHtml(r.step) + ":</strong> " + formatText(r.focus) + "</li>"; }).join("") + "</ul></div>";
+      html += "</div></div>";
+    }
+
     // Overall Progress Bar
     html += '<div class="card"><h3>6-Hour Study Timetable Progress: ' + prog.done + " / " + prog.total + " items (" + prog.pct + "%)</h3>";
     html += '<div class="progress-track"><div class="progress-fill" style="width:' + prog.pct + '%"></div></div></div>';

@@ -15,6 +15,32 @@ window.DSA_STUDY_DATA = {
     ]
   },
 
+  liveSprint: {
+    updatedAt: "2026-11-27 03:11 IST",
+    completedTopics: [
+      "Unit 5: Dijkstra's Shortest Path, Prim's MST, Kruskal's MST",
+      "Unit 4: Binary Tree Traversals & Properties, AVL Tree & Rotations"
+    ],
+    remainingOrder: [
+      {
+        step: "1. Unit 3: Infix -> Postfix & Postfix Eval (40 min)",
+        focus: "Trace 2 Infix->Postfix tables + 1 Postfix Eval in Visual Lab; check Circular Queue `(rear+1)%size == front` & `^` right-associativity."
+      },
+      {
+        step: "2. Unit 2: Linked Lists & Polynomial LL (50 min)",
+        focus: "SLL insert/delete, DLL 4-pointer update (`new->prev`, `new->next`, `temp->next->prev`, `temp->next`), CLL `tail->next == head`, and `add_polynomials` 3-case loop."
+      },
+      {
+        step: "3. Unit 1: Theory & C Boilerplate (45 min)",
+        focus: "`malloc`/`calloc`/`realloc`/`free` + 2D matrix DMA, `ptr->member`, self-referential `struct`, Big-O/Omega/Theta definitions + nested loop counts."
+      },
+      {
+        step: "4. Quick Bonus if time left (15 min)",
+        focus: "Unit 4 Hashing (`k mod m`, Linear/Quadratic/Double) + Unit 5 BFS/DFS & Kahn's Topological Sort + 20-MCQ speed check."
+      }
+    ]
+  },
+
   timetable: [
     {
       id: "plan-b1",
